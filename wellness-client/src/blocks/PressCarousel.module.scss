@@ -1,0 +1,79 @@
+$quoteInk: #1b1b1b;
+
+@mixin quote-copy {
+  color: $quoteInk;
+  font-size: 20px;
+  font-weight: 400;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.pressSection {
+  width: 100%;
+  .carouselShell {
+    width: 100%;
+    padding: 40px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    .carouselViewport {
+      width: 100%;
+      overflow: hidden;
+      :global(.swiper) {
+        width: 100%;
+        padding-bottom: 32px;
+      }
+      :global(.swiper-slide) {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      :global(.swiper-pagination-bullet-active) {
+        background: $quoteInk;
+      }
+      .quoteCard {
+        height: 28vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        gap: 16px;
+        padding: 0 20px;
+        p {
+          @include quote-copy;
+        }
+        img {
+          height: 36px;
+          width: auto;
+        }
+      }
+    }
+  }
+}
+
+@media (min-width: 600px) and (max-width: 900px) {
+  .pressSection .carouselShell .carouselViewport .quoteCard {
+    p {
+      font-size: 17px;
+    }
+    img {
+      height: 28px;
+    }
+  }
+}
+
+@media (min-width: 400px) and (max-width: 500px) {
+  .pressSection .carouselShell {
+    padding: 28px 0;
+    .carouselViewport .quoteCard {
+      height: auto;
+      padding: 0 12px;
+      p {
+        font-size: 16px;
+      }
+      img {
+        height: 24px;
+      }
+    }
+  }
+}

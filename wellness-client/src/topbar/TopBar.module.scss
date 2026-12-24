@@ -1,0 +1,113 @@
+$menuTone: rgba(0, 0, 0, 0.45);
+$actionSurface: #000000;
+$actionLabel: #ffffff;
+$menuSize: 13px;
+
+@mixin menu-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  color: $menuTone;
+  font-size: $menuSize;
+  cursor: pointer;
+  li {
+    white-space: nowrap;
+    transition: color 0.25s;
+    &:hover {
+      color: darken($menuTone, 40%);
+    }
+  }
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(4px);
+  nav {
+    max-width: 1200px;
+    margin: 0 auto;
+    height: 56px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 24px;
+    .primaryMenu ul {
+      @include menu-list;
+    }
+    .brandMark {
+      height: 14px;
+    }
+    .utilityMenu ul {
+      @include menu-list;
+      li:last-child {
+        color: $actionLabel;
+        background-color: $actionSurface;
+        padding: 5px 16px;
+        font-size: 12px;
+        letter-spacing: 1px;
+        &:hover {
+          color: $actionLabel;
+          background-color: #333;
+        }
+      }
+    }
+  }
+}
+
+@media (min-width: 800px) and (max-width: 1600px) {
+  .topbar nav {
+    max-width: 100%;
+    padding: 0 20px;
+    .primaryMenu ul,
+    .utilityMenu ul {
+      gap: 18px;
+      font-size: 12px;
+    }
+  }
+}
+
+@media (min-width: 600px) and (max-width: 900px) {
+  .topbar nav {
+    height: 48px;
+    padding: 0 12px;
+    .primaryMenu ul,
+    .utilityMenu ul {
+      gap: 10px;
+      font-size: 11px;
+    }
+    .brandMark {
+      height: 11px;
+    }
+  }
+}
+
+@media (min-width: 400px) and (max-width: 500px) {
+  .topbar nav {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 8px 10px;
+    gap: 6px;
+    .primaryMenu ul,
+    .utilityMenu ul {
+      gap: 6px;
+      font-size: 9px;
+      flex-wrap: wrap;
+    }
+    .brandMark {
+      height: 10px;
+    }
+  }
+}

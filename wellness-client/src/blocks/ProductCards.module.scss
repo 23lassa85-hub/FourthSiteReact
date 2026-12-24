@@ -1,0 +1,114 @@
+$paleText: #ffffff;
+$copySize: 17px;
+
+@mixin card-copy {
+  color: $paleText;
+  font-weight: 400;
+  font-size: $copySize;
+}
+
+.productSection {
+  width: 100%;
+  .productWrap {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 8px 0;
+    .productGrid {
+      width: 100%;
+      display: flex;
+      gap: 6px;
+      .supplementCard {
+        flex: 1;
+        height: 520px;
+        display: flex;
+        justify-content: flex-end;
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 32px 40px;
+        background: {
+          image: url(../assets/supplement-panel.png);
+          repeat: no-repeat;
+          size: cover;
+          position: center;
+        }
+        h2 {
+          color: $paleText;
+          font-size: 36px;
+          font-weight: 400;
+          margin-bottom: 4px;
+        }
+        p {
+          @include card-copy;
+          margin-bottom: 2px;
+        }
+        h3 {
+          @include card-copy;
+          margin-bottom: 20px;
+        }
+        .cardLinks {
+          display: flex;
+          gap: 40px;
+          color: $paleText;
+          font-size: 13px;
+          letter-spacing: 1.2px;
+          cursor: pointer;
+          p {
+            font-size: 13px;
+            margin: 0;
+
+            &:hover {
+              text-decoration: underline;
+            }
+          }
+        }
+      }
+      .laserCard {
+        @extend .supplementCard;
+        background-image: url(../assets/laser-panel.png);
+      }
+    }
+  }
+}
+
+@media (min-width: 800px) and (max-width: 1600px) {
+  .productSection .productWrap .productGrid {
+    .supplementCard,
+    .laserCard {
+      height: 480px;
+    }
+  }
+}
+
+@media (min-width: 600px) and (max-width: 900px) {
+  .productSection .productWrap .productGrid {
+    gap: 4px;
+    .supplementCard,
+    .laserCard {
+      height: 400px;
+      padding: 20px 20px;
+      h2 {
+        font-size: 28px;
+      }
+      p,
+      h3 {
+        font-size: 14px;
+      }
+    }
+  }
+}
+
+@media (min-width: 400px) and (max-width: 500px) {
+  .productSection .productWrap .productGrid {
+    flex-direction: column;
+    gap: 4px;
+    .supplementCard,
+    .laserCard {
+      height: 340px;
+      padding: 16px 16px;
+      h2 {
+        font-size: 24px;
+      }
+    }
+  }
+}

@@ -1,0 +1,138 @@
+$linkColor: #7e7e7e;
+$titleColor: #ffffff;
+$footerSurface: #000000;
+
+@mixin group-heading {
+  color: $titleColor;
+  font-size: 16px;
+  font-weight: 400;
+  margin-bottom: 16px;
+}
+
+@mixin group-items {
+  color: $linkColor;
+  font-size: 14px;
+  font-weight: 400;
+  list-style: none;
+  padding: 0;
+  line-height: 30px;
+  span {
+    color: $titleColor;
+    font-weight: 600;
+  }
+}
+
+.footerPanel {
+  background-color: $footerSurface;
+  .shell {
+    width: 98vw;
+    min-height: 50vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 0;
+    .columns {
+      width: 80vw;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      .linkGroup {
+        h2 {
+          @include group-heading;
+        }
+        ul {
+          @include group-items;
+        }
+      }
+      .signupColumn {
+        display: flex;
+        justify-content: center;
+        align-items: flex-end;
+        flex-direction: column;
+        h2 {
+          @include group-heading;
+        }
+        p {
+          color: $linkColor;
+          font-size: 14px;
+          margin-bottom: 12px;
+        }
+        .signupControls {
+          display: flex;
+          gap: 8px;
+          margin-bottom: 20px;
+          .newsletterButton {
+            width: 200px;
+            height: 38px;
+            border: 1px solid $titleColor;
+            background-color: $footerSurface;
+            color: $titleColor;
+            font-size: 13px;
+            cursor: pointer;
+            padding: 0 12px;
+            &:hover {
+              background-color: #111;
+            }
+          }
+          .submitButton {
+            @extend .newsletterButton;
+            width: 100px;
+            color: $linkColor;
+            text-transform: uppercase;
+          }
+        }
+        img {
+          height: 28px;
+          margin-bottom: 16px;
+        }
+        h3 {
+          color: $linkColor;
+          font-size: 12px;
+          font-weight: 400;
+        }
+      }
+    }
+  }
+}
+
+@media (min-width: 800px) and (max-width: 1600px) {
+  .footerPanel .shell .columns {
+    width: 90vw;
+  }
+}
+
+@media (min-width: 600px) and (max-width: 900px) {
+  .footerPanel .shell .columns {
+    width: 95vw;
+    gap: 12px;
+    .linkGroup h2 {
+      font-size: 14px;
+    }
+    .signupColumn .signupControls {
+      flex-direction: column;
+      .newsletterButton,
+      .submitButton {
+        width: 160px;
+      }
+    }
+  }
+}
+
+@media (min-width: 400px) and (max-width: 500px) {
+  .footerPanel .shell {
+    min-height: auto;
+    padding: 24px 0 32px;
+    .columns {
+      width: 90vw;
+      flex-wrap: wrap;
+      gap: 24px;
+      .signupColumn {
+        width: 100%;
+        align-items: flex-start;
+        .signupControls {
+          flex-direction: column;
+        }
+      }
+    }
+  }
+}

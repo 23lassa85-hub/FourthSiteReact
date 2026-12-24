@@ -1,0 +1,82 @@
+$lightCopy: #ffffff;
+$canvasDark: #0b0b0b;
+
+@mixin statement-copy($size: 18px) {
+  color: $lightCopy;
+  font-size: $size;
+  font-weight: 400;
+}
+
+.manifestoSection {
+  width: 100%;
+  background-color: $canvasDark;
+  .manifestoInner {
+    width: 100%;
+    min-height: 72vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 24px;
+    padding: 48px 20px;
+    h2 {
+      @include statement-copy(38px);
+      letter-spacing: 1px;
+      text-align: center;
+    }
+    img {
+      max-width: 520px;
+      width: 100%;
+      height: auto;
+    }
+    p {
+      @include statement-copy(17px);
+      text-align: center;
+      line-height: 1.8;
+      max-width: 560px;
+    }
+  }
+}
+
+@media (min-width: 800px) and (max-width: 1600px) {
+  .manifestoSection .manifestoInner {
+    h2 {
+      font-size: 34px;
+    }
+    img {
+      max-width: 460px;
+    }
+  }
+}
+
+@media (min-width: 600px) and (max-width: 900px) {
+  .manifestoSection .manifestoInner {
+    gap: 18px;
+    padding: 36px 16px;
+    h2 {
+      font-size: 28px;
+    }
+    img {
+      max-width: 380px;
+    }
+    p {
+      font-size: 15px;
+    }
+  }
+}
+
+@media (min-width: 400px) and (max-width: 500px) {
+  .manifestoSection .manifestoInner {
+    gap: 14px;
+    padding: 28px 12px;
+    h2 {
+      font-size: 22px;
+    }
+    img {
+      max-width: 300px;
+    }
+    p {
+      font-size: 13px;
+    }
+  }
+}

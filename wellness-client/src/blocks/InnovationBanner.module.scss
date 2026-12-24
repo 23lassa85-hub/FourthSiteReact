@@ -1,0 +1,107 @@
+$brightText: #ffffff;
+
+@mixin banner-heading {
+  color: $brightText;
+  font-size: 40px;
+  font-weight: 400;
+  text-align: center;
+  line-height: 1.3;
+  letter-spacing: 0.5px;
+}
+
+@mixin banner-button {
+  width: 215px;
+  height: 38px;
+  border: 1px solid $brightText;
+  color: $brightText;
+  font-size: 13px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: background 0.3s;
+  &:hover {
+    background: rgba(255, 255, 255, 0.15);
+  }
+}
+
+.innovationSection {
+  width: 100%;
+  height: 90vh;
+  background: {
+    image: url(../assets/innovation-backdrop.png);
+    repeat: no-repeat;
+    size: cover;
+    position: center;
+  }
+  .innovationInner {
+    width: 100%;
+    height: 90vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 16px;
+    h2 {
+      @include banner-heading;
+      max-width: 600px;
+    }
+    .actionRow {
+      display: flex;
+      gap: 24px;
+      margin-top: 20px;
+      .supplementAction {
+        @include banner-button;
+      }
+      .laserAction {
+        @extend .supplementAction;
+      }
+    }
+  }
+}
+
+@media (min-width: 800px) and (max-width: 1600px) {
+  .innovationSection .innovationInner h2 {
+    font-size: 36px;
+  }
+}
+
+@media (min-width: 600px) and (max-width: 900px) {
+  .innovationSection {
+    height: 70vh;
+    .innovationInner {
+      height: 70vh;
+      h2 {
+        font-size: 28px;
+        padding: 0 16px;
+      }
+      .actionRow {
+        gap: 16px;
+        .supplementAction,
+        .laserAction {
+          width: 170px;
+          font-size: 11px;
+        }
+      }
+    }
+  }
+}
+
+@media (min-width: 400px) and (max-width: 500px) {
+  .innovationSection {
+    height: 60vh;
+    .innovationInner {
+      height: 60vh;
+      h2 {
+        font-size: 22px;
+        padding: 0 12px;
+      }
+      .actionRow {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        margin-top: 12px;
+      }
+    }
+  }
+}

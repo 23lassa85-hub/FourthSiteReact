@@ -1,0 +1,106 @@
+$mutedInk: #666666;
+$headlineInk: #1b1b1b;
+$panelTone: #eeedf0;
+
+@mixin story-heading {
+  color: $headlineInk;
+  font-size: 36px;
+  font-weight: 400;
+  margin-bottom: 12px;
+}
+
+@mixin story-body {
+  color: $mutedInk;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.founderSection {
+  width: 100%;
+  height: 55vh;
+  display: flex;
+  .portraitPanel {
+    width: 44%;
+    background: {
+      image: url(../assets/founder-portrait.png);
+      repeat: no-repeat;
+      size: cover;
+      position: center top;
+    }
+  }
+  .storyPanel {
+    width: 56%;
+    background-color: $panelTone;
+    display: flex;
+    align-items: center;
+    .storyContent {
+      width: 55%;
+      padding-left: 48px;
+      h2 {
+        @include story-heading;
+      }
+      p {
+        @include story-body;
+        margin-bottom: 16px;
+      }
+      h3 {
+        color: $headlineInk;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        cursor: pointer;
+        &:hover {
+          text-decoration: underline;
+        }
+      }
+    }
+  }
+}
+
+@media (min-width: 800px) and (max-width: 1600px) {
+  .founderSection .storyPanel .storyContent {
+    padding-left: 40px;
+    h2 {
+      font-size: 30px;
+    }
+  }
+}
+
+@media (min-width: 600px) and (max-width: 900px) {
+  .founderSection {
+    height: 44vh;
+    .storyPanel .storyContent {
+      width: 70%;
+      padding-left: 28px;
+      h2 {
+        font-size: 24px;
+      }
+      p {
+        font-size: 13px;
+      }
+    }
+  }
+}
+
+@media (min-width: 400px) and (max-width: 500px) {
+  .founderSection {
+    flex-direction: column;
+    height: auto;
+    .portraitPanel {
+      width: 100%;
+      height: 260px;
+    }
+    .storyPanel {
+      width: 100%;
+      padding: 28px 20px;
+      .storyContent {
+        width: 100%;
+        padding-left: 0;
+        h2 {
+          font-size: 22px;
+        }
+      }
+    }
+  }
+}
